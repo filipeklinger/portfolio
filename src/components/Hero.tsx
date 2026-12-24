@@ -7,7 +7,7 @@ export default function Hero() {
   const t = useTranslations().hero;
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-24 pb-24">
+    <section id="home" className="min-h-screen min-h-svh flex items-center justify-center relative overflow-hidden pt-20 pb-16 sm:py-24">
       <div className="circuit-bg absolute inset-0"></div>
 
       {/* Tech Background Effects */}
@@ -52,11 +52,11 @@ export default function Hero() {
           </div>
         </Reveal>
       </div>
-      <div className="absolute bottom-8 inset-x-0 flex justify-center animate-bounce z-20">
+      <div className="absolute bottom-4 sm:bottom-8 inset-x-0 flex justify-center animate-bounce z-20">
         <ChevronDown className="w-7 h-7 text-blue-400" aria-hidden="true" />
       </div>
       {/* Bottom Fade Transition to Next Section */}
-        <div className="absolute bottom-0 left-0 right-0 h-40 sm:h-56 bg-gradient-to-b from-transparent via-slate-900/50 to-slate-800 pointer-events-none z-10" />
+        <div className="absolute bottom-0 left-0 right-0 h-40 sm:h-56 bg-gradient-to-b from-transparent via-slate-900/50 to-slate-800 pointer-events-none z-[5]" />
     </section>
   );
 }
