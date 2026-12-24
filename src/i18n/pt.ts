@@ -1,4 +1,4 @@
-// Textos do portfólio. Os dados dos projetos ficam em data/projects.ts.
+// Textos do portfólio em português. Os dados dos projetos ficam em data/projects.ts.
 
 export interface JourneyEvent {
   year: string;
@@ -9,7 +9,16 @@ export interface JourneyEvent {
   icon: string;
 }
 
-export const translations = {
+export const pt = {
+  meta: {
+    siteTitle: "Filipe Klinger - Engenheiro de Software Sênior",
+    description: "Portfólio de Filipe Klinger, Engenheiro de Software Sênior que atua de ponta a ponta em aplicações web com .NET, Angular, React, Node.js e AWS.",
+    socialDescription: "Aplicações web de ponta a ponta com .NET, Angular, React, Node.js e AWS. Conheça minha trajetória e meus projetos.",
+    imageAlt: "Filipe Klinger, Engenheiro de Software Sênior",
+    jobTitle: "Engenheiro de Software Sênior",
+    architecture: "Arquitetura de Software"
+  },
+
   nav: {
     home: "Início",
     about: "Sobre",
@@ -18,7 +27,8 @@ export const translations = {
     skills: "Habilidades",
     contact: "Contato",
     openMenu: "Abrir menu",
-    closeMenu: "Fechar menu"
+    closeMenu: "Fechar menu",
+    language: "Idioma"
   },
 
   hero: {
@@ -140,7 +150,9 @@ export const translations = {
     emailLabel: "Email",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
-    whatsappLabel: "WhatsApp"
+    whatsappLabel: "WhatsApp",
+    phone: "(21) 97293-5253",
+    whatsappMessage: "Olá Filipe! Vi seu portfólio e gostaria de conversar."
   },
 
   footer: {
@@ -157,7 +169,12 @@ export const translations = {
     results: "Resultados",
     featuresTitle: "Principais Funcionalidades",
     technologies: "Tecnologias",
-    gallery: "Galeria"
+    gallery: "Galeria",
+    backend: "Backend",
+    frontend: "Frontend",
+    database: "Banco de Dados",
+    cloud: "Cloud",
+    infrastructure: "Infraestrutura"
   },
 
   projectPage: {
@@ -176,3 +193,5 @@ export const translations = {
     close: "Fechar"
   }
 };
+
+export type Translations = typeof pt;

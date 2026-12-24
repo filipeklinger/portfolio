@@ -1,7 +1,7 @@
 // Gera o HTML estático de cada página e o sitemap, a partir do build do Vite.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { home, notFound, projectPages, SITE_URL } from '../dist-ssr/entry-server.js';
+import { notFound, pages } from '../dist-ssr/entry-server.js';
 
 const dist = resolve(import.meta.dirname, '../dist');
 const template = await readFile(resolve(dist, 'index.html'), 'utf8');
@@ -15,41 +15,43 @@ function replace(html, pattern, value) {
   return html.replace(pattern, () => value);
 }
 
-const withContent = (html, page) =>
-  replace(html, /<div id="root"><\/div>/, `<div id="root" data-route="${page.key}">${page.html}</div>`);
-
+const CANONICAL = /<link rel="canonical"[^>]*>/;
 const JSON_LD = /<script type="application\/ld\+json">[\s\S]*?<\/script>/;
 
-function projectHtml(page) {
-  const url = SITE_URL + page.path;
-  const title = escape(page.title);
-  const description = escape(page.description);
-  const jsonLd = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: page.name,
-    description: page.description,
-    url,
-    inLanguage: 'pt-BR',
-    contributor: { '@type': 'Person', name: 'Filipe Klinger', url: `${SITE_URL}/` },
-  }).replaceAll('<', '\\u003c');
+function setMeta(html, attribute, name, content) {
+  return replace(
+    html,
+    new RegExp(`<meta ${attribute}="${name}"[^>]*>`),
+    `<meta ${attribute}="${name}" content="${escape(content)}" />`,
+  );
+}
 
-  let html = template;
-  html = replace(html, /<title>.*?<\/title>/, `<title>${title}</title>`);
-  html = replace(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${description}" />`);
-  html = replace(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`);
-  html = replace(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`);
-  html = replace(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${title}" />`);
-  html = replace(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${description}" />`);
+/** Partes comuns a todas as páginas: idioma, título e conteúdo. */
+function baseHtml(page) {
+  let html = replace(template, /<html lang="[^"]*">/, `<html lang="${page.lang}">`);
+  html = replace(html, /<title>.*?<\/title>/, `<title>${escape(page.title)}</title>`);
+  return replace(html, /<div id="root"><\/div>/, `<div id="root" data-route="${page.key}">${page.html}</div>`);
+}
+
+function pageHtml(page) {
+  const alternates = page.alternates.map(({ lang, url }) => `<link rel="alternate" hreflang="${lang}" href="${url}" />`);
+  const jsonLd = JSON.stringify(page.structuredData).replaceAll('<', '\\u003c');
+
+  let html = baseHtml(page);
+  html = replace(html, CANONICAL, [`<link rel="canonical" href="${page.url}" />`, ...alternates].join('\n    '));
   html = replace(html, JSON_LD, `<script type="application/ld+json">${jsonLd}</script>`);
-  return withContent(html, page);
+  html = setMeta(html, 'name', 'description', page.description);
+  html = setMeta(html, 'property', 'og:url', page.url);
+  html = setMeta(html, 'property', 'og:locale', page.ogLocale);
+  html = setMeta(html, 'property', 'og:title', page.title);
+  html = setMeta(html, 'property', 'og:description', page.socialDescription);
+  html = setMeta(html, 'property', 'og:image', page.image);
+  return setMeta(html, 'property', 'og:image:alt', page.imageAlt);
 }
 
 function notFoundHtml(page) {
-  let html = replace(template, /<title>.*?<\/title>/, `<title>${escape(page.title)}</title>`);
-  html = replace(html, /<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex" />');
-  html = replace(html, JSON_LD, '');
-  return withContent(html, page);
+  const html = replace(baseHtml(page), CANONICAL, '<meta name="robots" content="noindex" />');
+  return replace(html, JSON_LD, '');
 }
 
 async function write(file, content) {
@@ -59,16 +61,13 @@ async function write(file, content) {
   console.log(`dist/${file}`);
 }
 
-await write(home.file, withContent(template, home));
+for (const page of pages) await write(page.file, pageHtml(page));
 await write(notFound.file, notFoundHtml(notFound));
-for (const page of projectPages) await write(page.file, projectHtml(page));
-
-const urls = [`${SITE_URL}/`, ...projectPages.map((page) => SITE_URL + page.path)];
 await write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((url) => `  <url>\n    <loc>${url}</loc>\n  </url>`).join('\n')}
+${pages.map(({ url }) => `  <url>\n    <loc>${url}</loc>\n  </url>`).join('\n')}
 </urlset>
 `,
 );

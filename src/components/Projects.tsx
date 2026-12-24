@@ -1,8 +1,8 @@
 import type { MouseEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { projects, type Project } from '../data/projects';
+import { getProjects, type Project } from '../data';
 import { projectPath } from '../routes';
-import { translations } from '../translations';
+import { useLocale, useTranslations } from '../i18n/context';
 import { ACCENTS } from './accents';
 import CaseStudyModal from './CaseStudyModal';
 import Reveal from './Reveal';
@@ -15,6 +15,10 @@ interface ProjectsProps {
 }
 
 export default function Projects({ selected, onOpen, onClose }: ProjectsProps) {
+  const locale = useLocale();
+  const t = useTranslations().projects;
+  const projects = getProjects(locale);
+
   const handleClick = (event: MouseEvent, project: Project) => {
     // Ctrl/Cmd/Shift + clique seguem o link normalmente (nova aba ou janela)
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -27,11 +31,11 @@ export default function Projects({ selected, onOpen, onClose }: ProjectsProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-slate-100">
-            {translations.projects.title}
+            {t.title}
           </h2>
           <div className="code-lines w-24 mx-auto mb-8"></div>
           <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto">
-            {translations.projects.subtitle}
+            {t.subtitle}
           </p>
         </Reveal>
 
@@ -53,12 +57,12 @@ export default function Projects({ selected, onOpen, onClose }: ProjectsProps) {
                   ))}
                 </div>
                 <a
-                  href={projectPath(project)}
+                  href={projectPath(project, locale)}
                   onClick={(event) => handleClick(event, project)}
-                  aria-label={`${translations.projects.caseStudy}: ${title}`}
+                  aria-label={`${t.caseStudy}: ${title}`}
                   className={`${accent.link} font-semibold inline-flex items-center`}
                 >
-                  {translations.projects.caseStudy} <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+                  {t.caseStudy} <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
                 </a>
               </Reveal>
             );

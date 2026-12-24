@@ -1,12 +1,13 @@
 import { Code } from 'lucide-react';
 import { useCurrentYear } from '../hooks/useCurrentYear';
-import { translations } from '../translations';
+import { useTranslations } from '../i18n/context';
 import Reveal from './Reveal';
 
 /** Início da carreira: 1º de janeiro de 2019. */
 const CAREER_START_YEAR = 2019;
 
 export default function About() {
+  const t = useTranslations().about;
   const yearsOfExperience = useCurrentYear() - CAREER_START_YEAR;
 
   return (
@@ -14,7 +15,7 @@ export default function About() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-slate-100">
-            {translations.about.title}
+            {t.title}
           </h2>
           <div className="code-lines w-24 mx-auto mb-8"></div>
         </Reveal>
@@ -44,26 +45,26 @@ export default function About() {
 
           <Reveal className="min-w-0 w-full">
             <h3 className="text-xl sm:text-2xl font-bold mb-6 text-slate-100 break-words">
-              {translations.about.roleTitle}
+              {t.roleTitle}
             </h3>
             <p className="text-base sm:text-lg text-slate-300 mb-6 leading-relaxed break-words px-0 sm:px-4">
-              {translations.about.description1}
+              {t.description1}
             </p>
             <p className="text-base sm:text-lg text-slate-300 mb-8 leading-relaxed break-words px-0 sm:px-4">
-              {translations.about.description2}
+              {t.description2}
             </p>
             <p className="text-base sm:text-lg text-slate-300 mb-8 leading-relaxed break-words px-0 sm:px-4">
-              {translations.about.description3}
+              {t.description3}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               <div className="text-center">
                 <div className="text-2xl sm:text-3xl font-bold text-blue-400">20+</div>
-                <div className="text-sm sm:text-base text-slate-300">{translations.about.projectsDelivered}</div>
+                <div className="text-sm sm:text-base text-slate-300">{t.projectsDelivered}</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl sm:text-3xl font-bold text-blue-400">{yearsOfExperience}+</div>
-                <div className="text-sm sm:text-base text-slate-300">{translations.about.yearsExperience}</div>
+                <div className="text-sm sm:text-base text-slate-300">{t.yearsExperience}</div>
               </div>
             </div>
           </Reveal>

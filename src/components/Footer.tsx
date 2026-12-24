@@ -1,7 +1,8 @@
 import { useCurrentYear } from '../hooks/useCurrentYear';
-import { translations } from '../translations';
+import { useTranslations } from '../i18n/context';
 
 export default function Footer() {
+  const t = useTranslations().footer;
   const year = useCurrentYear();
 
   return (
@@ -10,7 +11,7 @@ export default function Footer() {
         <div className="mb-4">
           <span className="text-blue-400">&lt;</span>Filipe Klinger<span className="text-blue-400">/&gt;</span>
         </div>
-        <p className="text-sm sm:text-base">&copy; {year} Filipe Klinger. {translations.footer.copyright}</p>
+        <p className="text-sm sm:text-base">&copy; {year} Filipe Klinger. {t.copyright}</p>
       </div>
     </footer>
   );

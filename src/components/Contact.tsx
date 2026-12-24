@@ -1,27 +1,27 @@
 import { Github, Linkedin, Mail } from 'lucide-react';
-import { translations } from '../translations';
+import { useTranslations } from '../i18n/context';
 import Reveal from './Reveal';
 import WhatsAppIcon from './WhatsAppIcon';
-
-const t = translations.contact;
 
 const BLUE = { box: 'bg-blue-600 group-hover:bg-blue-500', text: 'group-hover:text-blue-400' };
 const GREEN = { box: 'bg-green-600 group-hover:bg-green-500', text: 'group-hover:text-green-400' };
 
-const links = [
-  { label: t.emailLabel, value: 'filipeklinger@gmail.com', href: 'mailto:filipeklinger@gmail.com', icon: Mail, color: BLUE },
-  { label: t.linkedinLabel, value: 'linkedin.com/in/filipeklinger', href: 'https://linkedin.com/in/filipeklinger', icon: Linkedin, color: BLUE },
-  { label: t.githubLabel, value: 'github.com/filipeklinger', href: 'https://github.com/filipeklinger', icon: Github, color: BLUE },
-  {
-    label: t.whatsappLabel,
-    value: '(21) 97293-5253',
-    href: 'https://wa.me/5521972935253?text=Olá%20Filipe!%20Vi%20seu%20portfólio%20e%20gostaria%20de%20conversar.',
-    icon: WhatsAppIcon,
-    color: GREEN,
-  },
-];
-
 export default function Contact() {
+  const t = useTranslations().contact;
+
+  const links = [
+    { label: t.emailLabel, value: 'filipeklinger@gmail.com', href: 'mailto:filipeklinger@gmail.com', icon: Mail, color: BLUE },
+    { label: t.linkedinLabel, value: 'linkedin.com/in/filipeklinger', href: 'https://linkedin.com/in/filipeklinger', icon: Linkedin, color: BLUE },
+    { label: t.githubLabel, value: 'github.com/filipeklinger', href: 'https://github.com/filipeklinger', icon: Github, color: BLUE },
+    {
+      label: t.whatsappLabel,
+      value: t.phone,
+      href: `https://wa.me/5521972935253?text=${encodeURIComponent(t.whatsappMessage)}`,
+      icon: WhatsAppIcon,
+      color: GREEN,
+    },
+  ];
+
   return (
     <section id="contact" className="py-20 bg-slate-900 text-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">

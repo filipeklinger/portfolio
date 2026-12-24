@@ -1,8 +1,8 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
-import type { Project } from '../data/projects';
-import { translations } from '../translations';
+import type { Project } from '../data';
+import { useTranslations } from '../i18n/context';
 import CaseStudyContent from './CaseStudyContent';
 
 const TITLE_ID = 'case-study-title';
@@ -15,6 +15,7 @@ interface CaseStudyModalProps {
 
 /** Estudo de caso de um projeto. Monte o componente para abrir o modal. */
 export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
+  const t = useTranslations().buttons;
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -71,7 +72,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
           ref={closeRef}
           type="button"
           onClick={onClose}
-          aria-label={translations.buttons.close}
+          aria-label={t.close}
           className="absolute top-4 right-4 z-20 bg-white text-slate-600 hover:text-slate-900 w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-xl ring-1 ring-slate-200 hover:scale-105"
         >
           <X className="w-5 h-5" aria-hidden="true" />

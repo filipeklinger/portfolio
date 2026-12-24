@@ -6,7 +6,7 @@ import Journey from '../components/Journey';
 import Navbar from '../components/Navbar';
 import Projects from '../components/Projects';
 import Skills from '../components/Skills';
-import type { Project } from '../data/projects';
+import type { Project } from '../data';
 
 interface HomeProps {
   selected: Project | null;

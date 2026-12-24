@@ -1,19 +1,19 @@
 import { Cloud, Database, Laptop, Server } from 'lucide-react';
-import { translations } from '../translations';
+import { useTranslations } from '../i18n/context';
 import Reveal from './Reveal';
-
-const t = translations.skills;
-
-const groups = [
-  { title: t.frontendTitle, icon: Laptop, color: 'from-blue-500 to-blue-600', items: ['React', 'Angular', 'TypeScript', 'HTML + JS'] },
-  { title: t.backendTitle, icon: Server, color: 'from-green-500 to-green-600', items: ['C# .NET', 'Node.js', 'PHP'] },
-  { title: t.databaseTitle, icon: Database, color: 'from-purple-500 to-purple-600', items: ['MySQL/MariaDB', 'PostgreSQL', 'MongoDB', 'Redis'] },
-  { title: t.cloudTitle, icon: Cloud, color: 'from-orange-500 to-orange-600', items: ['AWS (SQS, Lambda, EC2, S3)', 'Serverless', 'Docker', 'Azure DevOps'] },
-];
 
 const DOT_COLORS = ['bg-blue-400', 'bg-green-400', 'bg-purple-400', 'bg-teal-400', 'bg-orange-400'];
 
 export default function Skills() {
+  const t = useTranslations().skills;
+
+  const groups = [
+    { title: t.frontendTitle, icon: Laptop, color: 'from-blue-500 to-blue-600', items: ['React', 'Angular', 'TypeScript', 'HTML + JS'] },
+    { title: t.backendTitle, icon: Server, color: 'from-green-500 to-green-600', items: ['C# .NET', 'Node.js', 'PHP'] },
+    { title: t.databaseTitle, icon: Database, color: 'from-purple-500 to-purple-600', items: ['MySQL/MariaDB', 'PostgreSQL', 'MongoDB', 'Redis'] },
+    { title: t.cloudTitle, icon: Cloud, color: 'from-orange-500 to-orange-600', items: ['AWS (SQS, Lambda, EC2, S3)', 'Serverless', 'Docker', 'Azure DevOps'] },
+  ];
+
   return (
     <section id="skills" className="py-20 bg-slate-800">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">

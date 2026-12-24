@@ -315,7 +315,7 @@ Adicionar na Home e também na seção Contato.
 
 # 🌐 Internacionalização
 
-## ☐ Criar versão em inglês
+## ☑ Criar versão em inglês
 
 Adicionar seletor de idioma.
 

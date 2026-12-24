@@ -1,10 +1,8 @@
 import type { ReactNode } from 'react';
 import { Check, CircleCheck, Cloud, Database, FolderOpen, Laptop, Server, Settings, UserRound } from 'lucide-react';
-import type { Project } from '../data/projects';
-import { translations } from '../translations';
+import type { Project } from '../data';
+import { useTranslations } from '../i18n/context';
 import { ACCENTS } from './accents';
-
-const t = translations.caseStudy;
 
 interface CaseStudyContentProps {
   project: Project;
@@ -46,6 +44,7 @@ function TextSection({ text, ...section }: SectionProps & { text?: string }) {
 
 /** Conteúdo do estudo de caso, usado pelo modal e pela página do projeto. */
 export default function CaseStudyContent({ project, titleId, titleTag: TitleTag }: CaseStudyContentProps) {
+  const t = useTranslations().caseStudy;
   const {
     title, subtitle, technologies, role, type, status, overview, context, challenge,
     myRole = [], solution, results, features, techCategories = {}, gallery = [], image, icon: Icon,
@@ -61,11 +60,11 @@ export default function CaseStudyContent({ project, titleId, titleTag: TitleTag 
   ].filter((badge) => badge.text);
 
   const techGroups = [
-    { items: techCategories.backend ?? [], label: 'Backend', icon: Server, color: 'text-purple-600' },
-    { items: techCategories.frontend ?? [], label: 'Frontend', icon: Laptop, color: 'text-blue-600' },
-    { items: techCategories.database ?? [], label: 'Banco de Dados', icon: Database, color: 'text-yellow-600' },
-    { items: techCategories.cloud ?? [], label: 'Cloud', icon: Cloud, color: 'text-orange-600' },
-    { items: techCategories.infrastructure ?? [], label: 'Infraestrutura', icon: Settings, color: 'text-teal-600' },
+    { items: techCategories.backend ?? [], label: t.backend, icon: Server, color: 'text-purple-600' },
+    { items: techCategories.frontend ?? [], label: t.frontend, icon: Laptop, color: 'text-blue-600' },
+    { items: techCategories.database ?? [], label: t.database, icon: Database, color: 'text-yellow-600' },
+    { items: techCategories.cloud ?? [], label: t.cloud, icon: Cloud, color: 'text-orange-600' },
+    { items: techCategories.infrastructure ?? [], label: t.infrastructure, icon: Settings, color: 'text-teal-600' },
   ].filter((group) => group.items.length > 0);
 
   return (
