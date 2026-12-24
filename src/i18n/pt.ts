@@ -43,8 +43,7 @@ export const pt = {
     title: "Engenheiro de Software Sênior",
     subtitle: "Gosto de entender problemas complexos e transformá-los em sistemas simples e preparados para evoluir.",
     buttonProjects: "Ver Projetos",
-    buttonContact: "Entre em Contato",
-    downloadCv: "Baixar CV"
+    buttonContact: "Entre em Contato"
   },
 
   about: {
@@ -191,7 +190,7 @@ export const pt = {
     githubLabel: "GitHub",
     whatsappLabel: "WhatsApp",
     cvLabel: "Currículo",
-    cvDescription: "Baixar em PDF",
+    cvDescription: "Baixar CV em PDF",
     phone: "(21) 97293-5253",
     whatsappMessage: "Olá Filipe! Vi seu portfólio e gostaria de conversar."
   },

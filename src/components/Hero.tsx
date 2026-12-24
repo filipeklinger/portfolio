@@ -1,12 +1,10 @@
-import { ChevronDown, Download } from 'lucide-react';
-import { useLocale, useTranslations } from '../i18n/context';
-import { CV_PATH } from '../site';
+import { ChevronDown } from 'lucide-react';
+import { useTranslations } from '../i18n/context';
 import MatrixRainCanvas from './MatrixRainCanvas';
 import Reveal from './Reveal';
 
 export default function Hero() {
   const t = useTranslations().hero;
-  const cvPath = CV_PATH[useLocale()];
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-24 pb-24">
@@ -52,12 +50,9 @@ export default function Hero() {
               {t.buttonContact}
             </a>
           </div>
-          <a href={cvPath} download className="inline-flex items-center gap-2 mt-6 text-slate-300 hover:text-blue-400 font-semibold transition-colors">
-            <Download className="w-5 h-5" aria-hidden="true" /> {t.downloadCv}
-          </a>
         </Reveal>
       </div>
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce z-20">
+      <div className="absolute bottom-8 inset-x-0 flex justify-center animate-bounce z-20">
         <ChevronDown className="w-7 h-7 text-blue-400" aria-hidden="true" />
       </div>
       {/* Bottom Fade Transition to Next Section */}

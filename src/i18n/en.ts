@@ -28,8 +28,7 @@ export const en: Translations = {
     title: "Senior Software Engineer",
     subtitle: "I enjoy understanding complex problems and turning them into simple systems that are ready to evolve.",
     buttonProjects: "View Projects",
-    buttonContact: "Get in Touch",
-    downloadCv: "Download CV"
+    buttonContact: "Get in Touch"
   },
 
   about: {
@@ -176,7 +175,7 @@ export const en: Translations = {
     githubLabel: "GitHub",
     whatsappLabel: "WhatsApp",
     cvLabel: "Resume",
-    cvDescription: "Download as PDF",
+    cvDescription: "Download CV as PDF",
     phone: "+55 21 97293-5253",
     whatsappMessage: "Hi Filipe! I saw your portfolio and would like to talk."
   },
