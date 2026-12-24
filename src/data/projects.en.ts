@@ -86,7 +86,7 @@ export const projectsEn: Record<string, ProjectText> = {
     subtitle: 'Complete administrative management platform, developed end to end as a freelancer',
     role: 'Full Stack Developer (Freelance)',
     type: 'Freelance',
-    status: 'Completed',
+    status: 'In use',
     overview:
       'The Anfope system was built to simplify the management of members, teachers, students and other participants of the organization. Its main goal is to centralize and automate administrative processes in a single solution.',
     context:
@@ -102,8 +102,11 @@ export const projectsEn: Record<string, ProjectText> = {
       'Payment provider integrations',
     ],
     solution:
-      'The system was built on an MVC architecture, clearly separating business logic from presentation. The PHP backend handles all data and business rules, while the HTML + JavaScript frontend takes care of user interaction. For payments, a secure approach was chosen: redirecting users to the official payment pages of each provider.',
+      'The system was built on an MVC architecture, clearly separating business logic from presentation. The PHP backend handles all data and business rules, while the HTML + JavaScript frontend takes care of user interaction. For payments, a secure approach was chosen: redirecting users to the official payment pages of each provider.\nIn 2026, I developed and launched the event management module, which covers the full cycle: from promotion and registration to paper review, certificates and publication of the proceedings. The release was validated with over 1,100 unit tests and 250 end-to-end tests.',
     features: [
+      'Events: public portal, schedule and registration with pricing by profile and batch',
+      'Paper submission and review, presentation sessions and proceedings',
+      'Certificates for each participation, with public validation',
       'Complete member registration and management',
       'Role-based access control (admin, treasurer, coordinator)',
       'Automatic certificate issuing for events',

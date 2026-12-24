@@ -1,4 +1,4 @@
-@page { size: A4; margin: 14mm 16mm; }
+@page { size: A4; margin: 11mm 16mm; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font: 9.6pt/1.42 Inter, Arial, sans-serif; color: #1e293b; }
 a { color: #1d4ed8; text-decoration: none; }
