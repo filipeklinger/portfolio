@@ -253,13 +253,15 @@ export const projects: Project[] = [
     id: 'performance-empresarial',
     title: 'Sistema de Performance Empresarial',
     summary:
-      'Plataforma completa para monitoramento de KPIs, metas e desempenho organizacional. Dashboard interativo com visualizações em tempo real, alertas automatizados e relatórios gerenciais personalizáveis.',
+      'Produto da TG4, usado por vários clientes, para monitoramento de KPIs, metas e desempenho organizacional. Dashboard interativo com visualizações em tempo real, alertas automatizados e relatórios gerenciais personalizáveis.',
     icon: ChartLine,
     accent: 'teal',
     technologies: ['Angular', '.NET', 'SQS', 'Workers Assíncronos'],
     role: 'Desenvolvedor Full Stack',
+    type: 'Produto da TG4',
     overview:
-      'Plataforma completa para monitoramento de KPIs, metas e desempenho organizacional. Dashboard interativo com visualizações em tempo real, alertas automatizados e relatórios gerenciais personalizáveis.',
+      'Produto da TG4 para monitoramento de KPIs, metas e desempenho organizacional, usado por vários clientes. Dashboard interativo com visualizações em tempo real, alertas automatizados e relatórios gerenciais personalizáveis.',
+    myRole: ['Sustentação do produto', 'Implementação de funcionalidades pontuais'],
     features: [
       'Monitoramento de KPIs e metas em tempo real',
       'Dashboard interativo com visualizações dinâmicas',
