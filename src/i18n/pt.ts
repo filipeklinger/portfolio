@@ -70,7 +70,7 @@ export const pt = {
       },
       {
         year: "2016",
-        title: "Graduação em Sistemas de Informação",
+        title: "Bacharelado em Sistemas de Informação",
         description: "A base formal em programação, algoritmos e engenharia de software que estrutura a minha forma de pensar até hoje.",
         icon: "💻"
       },
