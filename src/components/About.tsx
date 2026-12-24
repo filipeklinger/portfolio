@@ -1,27 +1,14 @@
 import { Code } from 'lucide-react';
+import { useCurrentYear } from '../hooks/useCurrentYear';
 import { translations } from '../translations';
 import Reveal from './Reveal';
 
-// Calcula os anos de experiência desde 1 de janeiro de 2019.
-const calculateYearsOfExperience = () => {
-  const startDate = new Date(2019, 0, 1);
-  const currentDate = new Date();
-
-  let years = currentDate.getFullYear() - startDate.getFullYear();
-
-  // Verifica se ainda não chegou ao aniversário do início da experiência neste ano
-  const hasPassedAnniversary =
-    currentDate.getMonth() > startDate.getMonth() ||
-    (currentDate.getMonth() === startDate.getMonth() && currentDate.getDate() >= startDate.getDate());
-
-  if (!hasPassedAnniversary) {
-    years--;
-  }
-
-  return years;
-};
+/** Início da carreira: 1º de janeiro de 2019. */
+const CAREER_START_YEAR = 2019;
 
 export default function About() {
+  const yearsOfExperience = useCurrentYear() - CAREER_START_YEAR;
+
   return (
     <section id="about" className="py-20 bg-slate-800">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -75,7 +62,7 @@ export default function About() {
                 <div className="text-sm sm:text-base text-slate-300">{translations.about.projectsDelivered}</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl sm:text-3xl font-bold text-blue-400">{calculateYearsOfExperience()}+</div>
+                <div className="text-2xl sm:text-3xl font-bold text-blue-400">{yearsOfExperience}+</div>
                 <div className="text-sm sm:text-base text-slate-300">{translations.about.yearsExperience}</div>
               </div>
             </div>

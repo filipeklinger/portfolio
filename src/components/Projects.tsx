@@ -1,14 +1,26 @@
-import { useCallback, useState } from 'react';
+import type { MouseEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { projects, type Project } from '../data/projects';
+import { projectPath } from '../routes';
 import { translations } from '../translations';
 import { ACCENTS } from './accents';
 import CaseStudyModal from './CaseStudyModal';
 import Reveal from './Reveal';
 
-export default function Projects() {
-  const [selected, setSelected] = useState<Project | null>(null);
-  const closeModal = useCallback(() => setSelected(null), []);
+interface ProjectsProps {
+  /** Projeto aberto no modal, se houver. */
+  selected: Project | null;
+  onOpen: (project: Project) => void;
+  onClose: () => void;
+}
+
+export default function Projects({ selected, onOpen, onClose }: ProjectsProps) {
+  const handleClick = (event: MouseEvent, project: Project) => {
+    // Ctrl/Cmd/Shift + clique seguem o link normalmente (nova aba ou janela)
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onOpen(project);
+  };
 
   return (
     <section id="projects" className="py-20 bg-slate-900">
@@ -40,21 +52,21 @@ export default function Projects() {
                     <span key={tech} className={`${accent.pill} px-3 py-1 rounded-full text-sm`}>{tech}</span>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSelected(project)}
+                <a
+                  href={projectPath(project)}
+                  onClick={(event) => handleClick(event, project)}
                   aria-label={`${translations.projects.caseStudy}: ${title}`}
-                  className={`${accent.link} font-semibold flex items-center`}
+                  className={`${accent.link} font-semibold inline-flex items-center`}
                 >
                   {translations.projects.caseStudy} <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
-                </button>
+                </a>
               </Reveal>
             );
           })}
         </div>
       </div>
 
-      {selected && <CaseStudyModal project={selected} onClose={closeModal} />}
+      {selected && <CaseStudyModal project={selected} onClose={onClose} />}
     </section>
   );
 }
