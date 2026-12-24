@@ -26,9 +26,7 @@ export const en: Translations = {
   hero: {
     name: "Filipe Klinger",
     title: "Senior Software Engineer",
-    subtitle: "I enjoy understanding complex problems and turning them into simple systems that are ready to evolve.",
-    buttonProjects: "View Projects",
-    buttonContact: "Get in Touch"
+    subtitle: "I enjoy understanding complex problems and turning them into simple systems that are ready to evolve."
   },
 
   about: {
