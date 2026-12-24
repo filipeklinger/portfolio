@@ -153,7 +153,7 @@ export const projectsPt: Project[] = [
       'Plataforma completa para gestão administrativa desenvolvida de ponta a ponta como freelancer',
     role: 'Full Stack Developer (Freelancer)',
     type: 'Freelancer',
-    status: 'Finalizado',
+    status: 'Em uso',
     overview:
       'O sistema Anfope foi desenvolvido para facilitar a gestão de associados, professores, estudantes e demais participantes da organização. Seu principal objetivo é centralizar e automatizar processos administrativos, oferecendo uma solução completa para gerenciamento organizacional.',
     context:
@@ -169,9 +169,11 @@ export const projectsPt: Project[] = [
       'Integrações com provedores de pagamento',
     ],
     solution:
-      'O sistema foi desenvolvido com arquitetura MVC, separando claramente a lógica de negócio da apresentação. O backend em PHP manipula todos os dados e regras de negócio, enquanto o frontend HTML + JavaScript cuida da interação com o usuário. Para as integrações bancárias, foi escolhida uma abordagem segura com redirecionamento para páginas de pagamento oficiais dos provedores.',
+      'O sistema foi desenvolvido com arquitetura MVC, separando claramente a lógica de negócio da apresentação. O backend em PHP manipula todos os dados e regras de negócio, enquanto o frontend HTML + JavaScript cuida da interação com o usuário. Para as integrações bancárias, foi escolhida uma abordagem segura com redirecionamento para páginas de pagamento oficiais dos provedores.\nEm 2026, desenvolvi e publiquei o módulo de gestão de eventos, que cobre o ciclo completo: da divulgação e das inscrições à avaliação de trabalhos, aos certificados e à publicação dos anais. A versão foi validada com mais de 1.100 testes unitários e 250 testes de ponta a ponta.',
     features: [
-      'Novo módulo de eventos, criado em 2026',
+      'Eventos: portal público, programação e inscrições com preço por perfil e lote',
+      'Submissão e avaliação de trabalhos, sessões de apresentação e anais',
+      'Certificados por participação, com validação pública',
       'Cadastro e gestão completa de associados',
       'Controle de acesso por perfis de usuário (admin, tesoureiro, coordenador)',
       'Emissão automática de certificados para eventos',
