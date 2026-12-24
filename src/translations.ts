@@ -168,7 +168,8 @@ export const translations = {
   notFound: {
     title: "Página não encontrada",
     description: "O endereço pode ter mudado ou não existir mais.",
-    backHome: "Voltar ao início"
+    backHome: "Voltar ao início",
+    viewProjects: "Ver projetos"
   },
 
   buttons: {
