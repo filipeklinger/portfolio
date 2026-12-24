@@ -28,7 +28,8 @@ export const en: Translations = {
     title: "Senior Software Engineer",
     subtitle: "I enjoy understanding complex problems and turning them into simple systems that are ready to evolve.",
     buttonProjects: "View Projects",
-    buttonContact: "Get in Touch"
+    buttonContact: "Get in Touch",
+    downloadCv: "Download CV"
   },
 
   about: {
@@ -68,7 +69,7 @@ export const en: Translations = {
       {
         year: "2019",
         title: "Developer at UFRRJ",
-        description: "My first professional experience with real systems, maintaining and evolving the applications the university used every day.",
+        description: "My first professional experience with real systems, maintaining and evolving the university's applications, such as the extra course registration system, impacting over 8,000 students.",
         icon: "🏛"
       },
       {
@@ -94,6 +95,37 @@ export const en: Translations = {
         title: "Architecture & Solution Design",
         description: "Today my focus is designing solutions: modernizing what exists, guiding technical decisions and delivering systems that are simpler, more reliable and easier to evolve.",
         icon: "🧩"
+      }
+    ]
+  },
+
+  achievements: {
+    title: "Achievements",
+    subtitle: "Recognition and projects that marked the start of my career",
+    items: [
+      {
+        icon: "trophy",
+        title: "1st Place at the Embrapa Hackathon",
+        period: "2017",
+        description: "Winning team of Embrapa's Academic Hackathon with Restaura Mata Atlântica, an app focused on environmental recovery."
+      },
+      {
+        icon: "certificate",
+        title: "Software Registration at INPI",
+        period: "OpenSoils",
+        description: "React Native app with interactive maps of soil data from all over Brazil. The project was registered with INPI, Brazil's patent and trademark office."
+      },
+      {
+        icon: "students",
+        title: "Over 8,000 students impacted",
+        period: "UFRRJ",
+        description: "I led the requirements, architecture and implementation of the university's extra course registration system."
+      },
+      {
+        icon: "research",
+        title: "Tutorial Education Program",
+        period: "2017 - 2019",
+        description: "Research and development of Android and iOS apps for the environmental and agronomic sectors."
       }
     ]
   },
@@ -126,7 +158,7 @@ export const en: Translations = {
       },
       {
         title: "Messaging & Events",
-        description: "Asynchronous processing and event-driven architecture"
+        description: "Asynchronous processing and event-driven architecture with SQS, MassTransit and Hangfire"
       },
       {
         title: "Technical Leadership",
@@ -143,6 +175,8 @@ export const en: Translations = {
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
     whatsappLabel: "WhatsApp",
+    cvLabel: "Resume",
+    cvDescription: "Download as PDF",
     phone: "+55 21 97293-5253",
     whatsappMessage: "Hi Filipe! I saw your portfolio and would like to talk."
   },

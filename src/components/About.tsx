@@ -1,14 +1,14 @@
 import { Code } from 'lucide-react';
-import { useCurrentYear } from '../hooks/useCurrentYear';
+import { monthIndex, useCurrentMonth } from '../hooks/useCurrentMonth';
 import { useTranslations } from '../i18n/context';
 import Reveal from './Reveal';
 
-/** Início da carreira: 1º de janeiro de 2019. */
-const CAREER_START_YEAR = 2019;
+/** Início da carreira: setembro de 2019, na UFRRJ. */
+const CAREER_START = monthIndex(2019, 9);
 
 export default function About() {
   const t = useTranslations().about;
-  const yearsOfExperience = useCurrentYear() - CAREER_START_YEAR;
+  const yearsOfExperience = Math.floor((useCurrentMonth() - CAREER_START) / 12);
 
   return (
     <section id="about" className="py-20 bg-slate-800">

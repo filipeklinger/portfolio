@@ -9,6 +9,13 @@ export interface JourneyEvent {
   icon: string;
 }
 
+export interface Achievement {
+  icon: 'trophy' | 'certificate' | 'students' | 'research';
+  title: string;
+  period: string;
+  description: string;
+}
+
 export const pt = {
   meta: {
     siteTitle: "Filipe Klinger - Engenheiro de Software Sênior",
@@ -36,7 +43,8 @@ export const pt = {
     title: "Engenheiro de Software Sênior",
     subtitle: "Gosto de entender problemas complexos e transformá-los em sistemas simples e preparados para evoluir.",
     buttonProjects: "Ver Projetos",
-    buttonContact: "Entre em Contato"
+    buttonContact: "Entre em Contato",
+    downloadCv: "Baixar CV"
   },
 
   about: {
@@ -76,7 +84,7 @@ export const pt = {
       {
         year: "2019",
         title: "Desenvolvedor na UFRRJ",
-        description: "Primeira experiência profissional colocando a mão em sistemas reais, mantendo e evoluindo as aplicações que a universidade usava todos os dias.",
+        description: "Primeira experiência profissional colocando a mão em sistemas reais, mantendo e evoluindo as aplicações da universidade, como o sistema de inscrição em cursos extras, com impacto em mais de 8.000 alunos.",
         icon: "🏛"
       },
       {
@@ -104,6 +112,37 @@ export const pt = {
         icon: "🧩"
       }
     ] as JourneyEvent[]
+  },
+
+  achievements: {
+    title: "Conquistas",
+    subtitle: "Reconhecimentos e projetos que marcaram o começo da minha trajetória",
+    items: [
+      {
+        icon: "trophy",
+        title: "1º Lugar no Hackathon Embrapa",
+        period: "2017",
+        description: "Equipe vencedora do Hackathon Acadêmico da Embrapa com o app Restaura Mata Atlântica, voltado à recuperação ambiental."
+      },
+      {
+        icon: "certificate",
+        title: "Registro de Software no INPI",
+        period: "OpenSoils",
+        description: "App em React Native com mapas interativos de dados de solos mapeados em todo o Brasil. O projeto resultou em registro no INPI."
+      },
+      {
+        icon: "students",
+        title: "Mais de 8.000 alunos impactados",
+        period: "UFRRJ",
+        description: "Liderei os requisitos, a arquitetura e a implementação do sistema de inscrição em cursos extras da universidade."
+      },
+      {
+        icon: "research",
+        title: "Programa de Educação Tutorial",
+        period: "2017 - 2019",
+        description: "Pesquisa e desenvolvimento de aplicativos Android e iOS para os setores ambiental e agronômico."
+      }
+    ] as Achievement[]
   },
 
   projects: {
@@ -134,7 +173,7 @@ export const pt = {
       },
       {
         title: "Mensageria & Eventos",
-        description: "Processamento assíncrono e arquitetura orientada a eventos"
+        description: "Processamento assíncrono e arquitetura orientada a eventos com SQS, MassTransit e Hangfire"
       },
       {
         title: "Liderança Técnica",
@@ -151,6 +190,8 @@ export const pt = {
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
     whatsappLabel: "WhatsApp",
+    cvLabel: "Currículo",
+    cvDescription: "Baixar em PDF",
     phone: "(21) 97293-5253",
     whatsappMessage: "Olá Filipe! Vi seu portfólio e gostaria de conversar."
   },

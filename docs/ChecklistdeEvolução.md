@@ -282,7 +282,7 @@ Liderança
 
 # 📈 Credibilidade
 
-## ☐ Criar seção "Conquistas"
+## ☑ Criar seção "Conquistas"
 
 Adicionar:
 
@@ -302,7 +302,7 @@ Texto sugerido.
 
 # 📄 Currículo
 
-## ☐ Adicionar botão Download CV
+## ☑ Adicionar botão Download CV
 
 Disponibilizar:
 

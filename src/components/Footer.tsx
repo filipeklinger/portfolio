@@ -1,9 +1,9 @@
-import { useCurrentYear } from '../hooks/useCurrentYear';
+import { useCurrentMonth } from '../hooks/useCurrentMonth';
 import { useTranslations } from '../i18n/context';
 
 export default function Footer() {
   const t = useTranslations().footer;
-  const year = useCurrentYear();
+  const year = Math.floor(useCurrentMonth() / 12);
 
   return (
     <footer className="bg-slate-950 text-slate-400 py-8">

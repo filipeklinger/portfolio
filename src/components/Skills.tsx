@@ -8,9 +8,9 @@ export default function Skills() {
   const t = useTranslations().skills;
 
   const groups = [
-    { title: t.frontendTitle, icon: Laptop, color: 'from-blue-500 to-blue-600', items: ['React', 'Angular', 'TypeScript', 'HTML + JS'] },
-    { title: t.backendTitle, icon: Server, color: 'from-green-500 to-green-600', items: ['C# .NET', 'Node.js', 'PHP'] },
-    { title: t.databaseTitle, icon: Database, color: 'from-purple-500 to-purple-600', items: ['MySQL/MariaDB', 'PostgreSQL', 'MongoDB', 'Redis'] },
+    { title: t.frontendTitle, icon: Laptop, color: 'from-blue-500 to-blue-600', items: ['React', 'Angular', 'TypeScript', 'React Native', 'HTML + JS'] },
+    { title: t.backendTitle, icon: Server, color: 'from-green-500 to-green-600', items: ['C# .NET', 'Entity Framework', 'Node.js', 'PHP'] },
+    { title: t.databaseTitle, icon: Database, color: 'from-purple-500 to-purple-600', items: ['MySQL/MariaDB', 'PostgreSQL', 'SQL Server', 'MongoDB', 'Redis'] },
     { title: t.cloudTitle, icon: Cloud, color: 'from-orange-500 to-orange-600', items: ['AWS (SQS, Lambda, EC2, S3)', 'Serverless', 'Docker', 'Azure DevOps'] },
   ];
 

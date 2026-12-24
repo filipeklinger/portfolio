@@ -1,5 +1,6 @@
-import { Github, Linkedin, Mail } from 'lucide-react';
-import { useTranslations } from '../i18n/context';
+import { FileDown, Github, Linkedin, Mail } from 'lucide-react';
+import { useLocale, useTranslations } from '../i18n/context';
+import { CV_PATH } from '../site';
 import Reveal from './Reveal';
 import WhatsAppIcon from './WhatsAppIcon';
 
@@ -8,6 +9,7 @@ const GREEN = { box: 'bg-green-600 group-hover:bg-green-500', text: 'group-hover
 
 export default function Contact() {
   const t = useTranslations().contact;
+  const cvPath = CV_PATH[useLocale()];
 
   const links = [
     { label: t.emailLabel, value: 'filipeklinger@gmail.com', href: 'mailto:filipeklinger@gmail.com', icon: Mail, color: BLUE },
@@ -20,6 +22,7 @@ export default function Contact() {
       icon: WhatsAppIcon,
       color: GREEN,
     },
+    { label: t.cvLabel, value: t.cvDescription, href: cvPath, icon: FileDown, color: BLUE },
   ];
 
   return (
@@ -41,6 +44,7 @@ export default function Contact() {
                 <a
                   key={label}
                   href={href}
+                  download={href === cvPath || undefined}
                   {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
                   className="flex items-center space-x-4 hover:bg-slate-700/50 p-3 rounded-lg transition-colors group"
                 >
