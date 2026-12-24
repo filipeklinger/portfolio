@@ -229,7 +229,7 @@ Criar uma página dedicada apenas às arquiteturas desenvolvidas.
 Exemplos:
 
 - Plataforma E-Learning
-- Samsung Knox
+- Gestão de Aparelhos Financiados
 - Sistema da Associação
 - Sistema da Escola de Dança (quando concluído)
 

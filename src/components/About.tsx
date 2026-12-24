@@ -1,3 +1,4 @@
+import { Code } from 'lucide-react';
 import { translations } from '../translations';
 import Reveal from './Reveal';
 
@@ -26,7 +27,7 @@ export default function About() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-slate-100">
-            <span className="text-blue-400"></span>{translations.about.title}<span className="text-blue-400"></span>
+            {translations.about.title}
           </h2>
           <div className="code-lines w-24 mx-auto mb-8"></div>
         </Reveal>
@@ -35,9 +36,7 @@ export default function About() {
           <Reveal className="min-w-0">
             <div className="tech-grid min-w-0 p-4 sm:p-8 rounded-2xl">
               <div className="min-w-0 bg-gradient-to-br from-slate-700 to-slate-600 p-4 sm:p-8 rounded-xl border border-slate-500">
-                <div className="text-6xl text-blue-400 mb-4">
-                  <i className="fas fa-code"></i>
-                </div>
+                <Code className="w-16 h-16 text-blue-400 mb-4" aria-hidden="true" />
                 <div className="space-y-4">
                   <div className="flex min-w-0 items-center space-x-2">
                     <div className="w-3 h-3 flex-shrink-0 bg-green-400 rounded-full"></div>

@@ -40,35 +40,35 @@ export const MatrixRainCanvas: React.FC<MatrixRainCanvasProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId: number;
-    let lastTime = 0;
-    const frameInterval = 1000 / fps;
-
-    const updateSize = () => {
-      const parent = canvas.parentElement;
-      if (parent) {
-        canvas.width = parent.clientWidth;
-        canvas.height = parent.clientHeight;
-      } else {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-    };
-
-    updateSize();
-    window.addEventListener('resize', updateSize);
-
     const characters = '0123456789アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンABCDEF';
-    const columns = Math.ceil(canvas.width / fontSize);
+    const randomChar = () => characters.charAt(Math.floor(Math.random() * characters.length));
+    const randomSpeed = () => speed * (0.75 + Math.random() * 0.5);
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const frameInterval = 1000 / fps;
+    let animationFrameId = 0;
+    let lastTime = 0;
+    let isVisible = true;
 
     // Cada coluna possui sua posição vertical e um fator de velocidade levemente individual
     const drops: { y: number; columnSpeed: number }[] = [];
-    for (let i = 0; i < columns; i++) {
-      drops[i] = {
-        y: Math.floor(Math.random() * -50),
-        columnSpeed: speed * (0.75 + Math.random() * 0.5),
-      };
-    }
+
+    // Quadro único, usado quando o usuário prefere menos movimento
+    const drawStatic = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.font = `${fontSize}px 'Courier New', monospace`;
+      ctx.fillStyle = '#3b82f6';
+      const rows = Math.ceil(canvas.height / fontSize);
+      for (let i = 0; i < drops.length; i++) {
+        const start = Math.floor(Math.random() * rows);
+        const length = 4 + Math.floor(Math.random() * 8);
+        for (let j = 0; j < length; j++) {
+          ctx.globalAlpha = (j + 1) / length;
+          ctx.fillText(randomChar(), i * fontSize, (start + j) * fontSize);
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
 
     const draw = (currentTime: number) => {
       animationFrameId = requestAnimationFrame(draw);
@@ -89,37 +89,72 @@ export const MatrixRainCanvas: React.FC<MatrixRainCanvasProps> = ({
         const gridY = Math.floor(drop.y);
 
         if (gridY >= 0) {
-          const text = characters.charAt(Math.floor(Math.random() * characters.length));
           const x = i * fontSize;
           const pixelY = gridY * fontSize;
 
           // Caractere da frente (cabeça da gota) com brilho azul ciano
           ctx.fillStyle = '#93c5fd';
-          ctx.fillText(text, x, pixelY);
+          ctx.fillText(randomChar(), x, pixelY);
 
           // Caractere seguinte na cor azul padrão da marca
           if (gridY > 1) {
-            const prevText = characters.charAt(Math.floor(Math.random() * characters.length));
             ctx.fillStyle = '#3b82f6';
-            ctx.fillText(prevText, x, pixelY - fontSize);
+            ctx.fillText(randomChar(), x, pixelY - fontSize);
           }
         }
 
         // Reinicia a coluna no topo ao ultrapassar o final do canvas
         if (gridY * fontSize > canvas.height && Math.random() > 0.975) {
           drop.y = 0;
-          drop.columnSpeed = speed * (0.75 + Math.random() * 0.5);
+          drop.columnSpeed = randomSpeed();
         }
 
         drop.y += drop.columnSpeed;
       }
     };
 
-    draw(performance.now());
+    // Liga, pausa ou desenha o quadro estático conforme visibilidade e preferência
+    const refresh = () => {
+      cancelAnimationFrame(animationFrameId);
+      if (reducedMotion.matches) drawStatic();
+      else if (isVisible) animationFrameId = requestAnimationFrame(draw);
+    };
+
+    // Ajusta o canvas ao contêiner e cria ou remove colunas para cobrir a largura
+    const updateSize = () => {
+      const width = canvas.parentElement?.clientWidth ?? window.innerWidth;
+      const height = canvas.parentElement?.clientHeight ?? window.innerHeight;
+      // Redefinir o tamanho limpa o canvas, então só faz isso se ele mudou
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+
+      const columns = Math.ceil(width / fontSize);
+      drops.length = Math.min(drops.length, columns);
+      while (drops.length < columns) {
+        drops.push({ y: Math.floor(Math.random() * -50), columnSpeed: randomSpeed() });
+      }
+      if (reducedMotion.matches) drawStatic();
+    };
+
+    updateSize();
+    refresh();
+
+    // Pausa a animação enquanto o canvas está fora da tela
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting === isVisible) return;
+      isVisible = entry.isIntersecting;
+      refresh();
+    });
+    observer.observe(canvas);
+
+    window.addEventListener('resize', updateSize);
+    reducedMotion.addEventListener('change', refresh);
 
     return () => {
-      window.removeEventListener('resize', updateSize);
       cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
+      window.removeEventListener('resize', updateSize);
+      reducedMotion.removeEventListener('change', refresh);
     };
   }, [speed, fps, fontSize]);
 
