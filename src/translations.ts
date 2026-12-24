@@ -160,6 +160,17 @@ export const translations = {
     gallery: "Galeria"
   },
 
+  projectPage: {
+    backToProjects: "Ver todos os projetos",
+    contact: "Entre em Contato"
+  },
+
+  notFound: {
+    title: "Página não encontrada",
+    description: "O endereço pode ter mudado ou não existir mais.",
+    backHome: "Voltar ao início"
+  },
+
   buttons: {
     close: "Fechar"
   }
