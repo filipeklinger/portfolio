@@ -41,9 +41,7 @@ export const pt = {
   hero: {
     name: "Filipe Klinger",
     title: "Engenheiro de Software Sênior",
-    subtitle: "Gosto de entender problemas complexos e transformá-los em sistemas simples e preparados para evoluir.",
-    buttonProjects: "Ver Projetos",
-    buttonContact: "Entre em Contato"
+    subtitle: "Gosto de entender problemas complexos e transformá-los em sistemas simples e preparados para evoluir."
   },
 
   about: {

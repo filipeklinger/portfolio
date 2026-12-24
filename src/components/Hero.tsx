@@ -7,7 +7,7 @@ export default function Hero() {
   const t = useTranslations().hero;
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-24 pb-24">
+    <section id="home" className="min-h-screen min-h-svh flex items-center justify-center relative overflow-hidden pt-20 pb-16 sm:py-24">
       <div className="circuit-bg absolute inset-0"></div>
 
       {/* Tech Background Effects */}
@@ -39,24 +39,16 @@ export default function Hero() {
           <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-blue-400 mb-6">
             {t.title}
           </p>
-          <p className="text-lg sm:text-xl md:text-2xl text-slate-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg sm:text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
             {t.subtitle}
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center px-4">
-            <a href="#projects" className="bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 text-center">
-              {t.buttonProjects}
-            </a>
-            <a href="#contact" className="border-2 border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-slate-900 px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold transition-all duration-300 text-center">
-              {t.buttonContact}
-            </a>
-          </div>
         </Reveal>
       </div>
-      <div className="absolute bottom-8 inset-x-0 flex justify-center animate-bounce z-20">
+      <div className="absolute bottom-4 sm:bottom-8 inset-x-0 flex justify-center animate-bounce z-20">
         <ChevronDown className="w-7 h-7 text-blue-400" aria-hidden="true" />
       </div>
       {/* Bottom Fade Transition to Next Section */}
-        <div className="absolute bottom-0 left-0 right-0 h-40 sm:h-56 bg-gradient-to-b from-transparent via-slate-900/50 to-slate-800 pointer-events-none z-10" />
+        <div className="absolute bottom-0 left-0 right-0 h-40 sm:h-56 bg-gradient-to-b from-transparent via-slate-900/50 to-slate-800 pointer-events-none z-[5]" />
     </section>
   );
 }
