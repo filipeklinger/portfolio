@@ -13,6 +13,8 @@ export type Accent = 'blue' | 'orange' | 'purple' | 'green' | 'pink' | 'teal' | 
 
 export interface Project {
   id: string;
+  /** Trecho final da URL do projeto. */
+  slug: string;
   title: string;
   /** Texto curto exibido no card da seção Projetos. */
   summary: string;
@@ -44,10 +46,11 @@ export interface Project {
   gallery?: { image: string; caption: string }[];
 }
 
-/** Fonte única dos projetos: alimenta os cards e os estudos de caso. */
-export const projects: Project[] = [
+/** Projetos em português. Os textos em inglês ficam em projects.en.ts. */
+export const projectsPt: Project[] = [
   {
     id: 'arbi',
+    slug: 'arbi',
     title: 'Arbi - Landing Page',
     summary:
       'Landing page desenvolvida para o banco Arbi, com design responsivo e otimizado para apresentar serviços bancários. Projeto realizado na TG4.',
@@ -72,6 +75,7 @@ export const projects: Project[] = [
   },
   {
     id: 'tim-live',
+    slug: 'tim-live',
     title: 'Tim Live - Carrinho de Compras',
     summary:
       'Backend do carrinho de compras da plataforma Tim Live, permitindo seleção e aquisição de serviços de internet. Desenvolvido na TG4.',
@@ -97,6 +101,7 @@ export const projects: Project[] = [
   },
   {
     id: 'plataforma-cursos',
+    slug: 'plataforma-cursos',
     title: 'Plataforma Corporativa de Cursos',
     summary:
       'Plataforma corporativa de educação para treinamentos internos. Evolução da arquitetura responsável pelo cálculo de progresso dos alunos, utilizando processamento incremental baseado em DAG, persistência otimizada em MongoDB e cache em memória para melhoria de performance e escalabilidade.',
@@ -136,6 +141,7 @@ export const projects: Project[] = [
   },
   {
     id: 'anfope',
+    slug: 'anfope',
     title: 'Anfope - Sistema de Gestão',
     summary:
       'Plataforma completa para gestão administrativa desenvolvida de ponta a ponta como freelancer. Contempla gestão de associados, anuidades, processos eleitorais, administração institucional e integração com provedores de pagamento.',
@@ -181,6 +187,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cac',
+    slug: 'cac',
     title: 'Centro de Arte e Cultura - UFRRJ',
     summary:
       'Sistema que informatizou a gestão do Centro de Arte e Cultura da UFRRJ: professores, alunos, oficinas e alocação de salas. Em uso até hoje, com cerca de 20 oficinas e 100 alunos.',
@@ -217,6 +224,7 @@ export const projects: Project[] = [
   },
   {
     id: 'aparelhos-financiados',
+    slug: 'aparelhos-financiados',
     title: 'Gestão de Aparelhos Financiados',
     summary:
       'Integração entre lojas e a API de um fabricante para gerenciar aparelhos usados como garantia de financiamento. Estabilização e evolução de um fluxo serverless em Node.js e TypeScript na AWS, com Lambdas encadeadas por SQS e recuperação de falhas.',
@@ -251,6 +259,7 @@ export const projects: Project[] = [
   },
   {
     id: 'performance-empresarial',
+    slug: 'performance-empresarial',
     title: 'Sistema de Performance Empresarial',
     summary:
       'Produto da TG4, usado por vários clientes, para monitoramento de KPIs, metas e desempenho organizacional. Dashboard interativo com visualizações em tempo real, alertas automatizados e relatórios gerenciais personalizáveis.',

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import './App.css';
 import './components/Journey.css';
-import type { Project } from './data/projects';
+import type { Project } from './data';
+import { HTML_LANG } from './i18n';
+import { RouteContext } from './i18n/context';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import ProjectPage from './pages/ProjectPage';
@@ -26,7 +28,7 @@ export default function App({ path }: { path: string }) {
     const handlePopState = () => {
       const route = matchRoute(window.location.pathname);
       setView((current) =>
-        route.page === 'project' && current.route.page === 'home'
+        route.page === 'project' && current.route.page === 'home' && current.route.locale === route.locale
           ? { route: current.route, modal: route.project }
           : { route, modal: null },
       );
@@ -36,13 +38,16 @@ export default function App({ path }: { path: string }) {
   }, []);
 
   useEffect(() => {
-    document.title = routeTitle(view.modal ? { page: 'project', project: view.modal } : view.route);
+    const { route, modal } = view;
+    document.title = routeTitle(modal ? { page: 'project', locale: route.locale, project: modal } : route);
+    document.documentElement.lang = HTML_LANG[route.locale];
   }, [view]);
 
+  const { locale } = view.route;
   const openProject = useCallback((project: Project) => {
-    window.history.pushState(null, '', projectPath(project));
+    window.history.pushState(null, '', projectPath(project, locale));
     setView((current) => ({ ...current, modal: project }));
-  }, []);
+  }, [locale]);
 
   // O modal sempre cria uma entrada no histórico, então fechar é voltar
   const closeProject = useCallback(() => {
@@ -50,7 +55,13 @@ export default function App({ path }: { path: string }) {
     window.history.back();
   }, []);
 
-  if (view.route.page === 'project') return <ProjectPage project={view.route.project} />;
-  if (view.route.page === 'not-found') return <NotFound />;
-  return <Home selected={view.modal} onOpenProject={openProject} onCloseProject={closeProject} />;
+  return (
+    <RouteContext value={view.route}>
+      {view.route.page === 'home' && (
+        <Home selected={view.modal} onOpenProject={openProject} onCloseProject={closeProject} />
+      )}
+      {view.route.page === 'project' && <ProjectPage project={view.route.project} />}
+      {view.route.page === 'not-found' && <NotFound />}
+    </RouteContext>
+  );
 }

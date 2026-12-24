@@ -1,2 +1,2 @@
 /// <reference types="vite/client" />
-declare const __BUILD_YEAR__: number;
+declare const __BUILD_MONTH__: number;
