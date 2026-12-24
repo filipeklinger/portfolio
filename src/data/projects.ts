@@ -171,6 +171,7 @@ export const projectsPt: Project[] = [
     solution:
       'O sistema foi desenvolvido com arquitetura MVC, separando claramente a lógica de negócio da apresentação. O backend em PHP manipula todos os dados e regras de negócio, enquanto o frontend HTML + JavaScript cuida da interação com o usuário. Para as integrações bancárias, foi escolhida uma abordagem segura com redirecionamento para páginas de pagamento oficiais dos provedores.',
     features: [
+      'Novo módulo de eventos, criado em 2026',
       'Cadastro e gestão completa de associados',
       'Controle de acesso por perfis de usuário (admin, tesoureiro, coordenador)',
       'Emissão automática de certificados para eventos',

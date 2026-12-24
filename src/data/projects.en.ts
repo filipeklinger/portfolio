@@ -104,6 +104,7 @@ export const projectsEn: Record<string, ProjectText> = {
     solution:
       'The system was built on an MVC architecture, clearly separating business logic from presentation. The PHP backend handles all data and business rules, while the HTML + JavaScript frontend takes care of user interaction. For payments, a secure approach was chosen: redirecting users to the official payment pages of each provider.',
     features: [
+      'New events module, built in 2026',
       'Complete member registration and management',
       'Role-based access control (admin, treasurer, coordinator)',
       'Automatic certificate issuing for events',
