@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { translations } from '../translations';
 import MatrixRainCanvas from './MatrixRainCanvas';
 import Reveal from './Reveal';
@@ -27,12 +28,15 @@ export default function Hero() {
         <Reveal>
           <div className="floating mb-8">
             <div className="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-full flex items-center justify-center text-white text-4xl font-bold shadow-2xl">
-              <img src="eu.webp" alt="Filipe Klinger" className="rounded-full w-24 h-24 sm:w-32 sm:h-32 object-cover" />
+              <img src="/eu.webp" alt={translations.hero.name} width={128} height={128} className="rounded-full w-24 h-24 sm:w-32 sm:h-32 object-cover" />
             </div>
           </div>
-          <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            <span className="text-slate-100">{translations.hero.titleSenior}</span>
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold mb-4 leading-tight text-slate-100">
+            {translations.hero.name}
           </h1>
+          <p className="text-xl sm:text-2xl md:text-3xl font-semibold text-blue-400 mb-6">
+            {translations.hero.title}
+          </p>
           <p className="text-lg sm:text-xl md:text-2xl text-slate-300 mb-8 max-w-3xl mx-auto leading-relaxed">
             {translations.hero.subtitle}
           </p>
@@ -47,7 +51,7 @@ export default function Hero() {
         </Reveal>
       </div>
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce z-20">
-        <i className="fas fa-chevron-down text-blue-400 text-2xl"></i>
+        <ChevronDown className="w-7 h-7 text-blue-400" aria-hidden="true" />
       </div>
       {/* Bottom Fade Transition to Next Section */}
         <div className="absolute bottom-0 left-0 right-0 h-40 sm:h-56 bg-gradient-to-b from-transparent via-slate-900/50 to-slate-800 pointer-events-none z-10" />

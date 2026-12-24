@@ -93,12 +93,12 @@ Esse pequeno ajuste transmite muito mais profissionalismo e reforça a ideia de 
 
 Adicionar:
 
-- Plataforma Samsung Knox
+- Gestão de Aparelhos Financiados
 - Sistema de Performance Empresarial
 
 ---
 
-## ☑ Atualizar BTG Campus
+## ☑ Atualizar Plataforma Corporativa de Cursos
 
 Destacar aspectos técnicos.
 
@@ -192,7 +192,7 @@ Adicionar um painel semelhante ao exemplo abaixo.
 Projeto
 
 Cliente
-BTG Pactual
+Instituição financeira
 
 Papel
 Senior Software Engineer
@@ -368,7 +368,7 @@ Uma página dedicada apenas às arquiteturas desenvolvidas.
 Exemplos:
 
 - Plataforma E-Learning
-- Samsung Knox
+- Gestão de Aparelhos Financiados
 - Sistema da Escola de Dança (quando concluído)
 
 Cada arquitetura pode conter:
